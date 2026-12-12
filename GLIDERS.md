@@ -130,7 +130,7 @@ startup with one survivor. From `--family hat --rng-seed 22`.
 
 The showpiece: starts as a **wanderer** that meanders near the origin
 for ~85 generations, then decays into two, then **three separate
-gliders** — two heading ≈345° (NNW), one ≈105° (ESE); splits of
+gliders** — two side by side heading ≈105° (ESE), one ≈345° (NNW); splits of
 ≈ 2·60°. Direct evidence that wanderers are excited bound states of
 gliders. From `--family hat --rng-seed 23`.
 
@@ -268,8 +268,8 @@ numbers below, every bound rounded outward to four decimals; the independent che
 | hat A (s21) | `hat-A-s21-k4-R9.json` | 381 / 1,089 | 26 gens, 55.749 u | [45.4895°, 45.6084°], 0.1189° | 2.1396 u/gen |
 | hat B (s22) | `hat-B-s22-k4-R10.json` | 381 / 1,340 | 26, 55.749 | same | 2.1396 |
 | captured object (s21, lane 345) | `hat-A-lane345-capture-k4-R9.json` | 630 / 1,621 (three gliders glued at k = 4: 257, 256, 127) | 26, 55.749 | same | 2.1396 |
-| hat C, 105° glider (s23) | `hat-C-s23-lane105-k4-R11.json` | 257 / 801 | 26, 55.749 | same | 2.1396 |
-| hat C, 345° pair (s23) | `hat-C-s23-lane345a/b-k4-R11.json` | 381 / 1,582 (identical sets) | 26, 55.749 | same | 2.1396 |
+| hat C, one glider of the 105° pair (s23, component 0) | `hat-C-s23-lane105-k4-R11.json` | 257 / 801 | 26, 55.749 | same | 2.1396 |
+| hat C, the other glider of the 105° pair and the 345° glider (s23, components 1 and 2; the file names predate this reading: `lane345a` flies 105°, `lane345b` flies 345°) | `hat-C-s23-lane345a/b-k4-R11.json` | 381 / 1,582 (identical sets) | 26, 55.749 | same | 2.1396 |
 | spectre glider (s33) | `spectre-s33-lane108-k4-R9.json` | 2,542 / 7,089 | 182 gens, 288.031 u | [47.7448°, 48.1374°], 0.3926° | 1.5807 |
 | spectre, second family (s33) | `spectre-second-lane177-k4-R11.json` | 1,454 / 5,675 | 18 gens, 27.796 u | [56.9589°, 57.5126°], 0.5537° | 1.5441 |
 | Trevorrow's worm | `hat-worms-trevorrow-k4-R9.json` | 326 / 644 | 42 gens, 89.867 u | [45.4895°, 45.6087°], 0.1192° | 2.1396 |

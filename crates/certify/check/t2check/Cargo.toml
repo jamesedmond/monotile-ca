@@ -1,0 +1,12 @@
+# Stand-alone check of (Tot), (Co) and (C) on the library's neighbour recogniser (see ../README.md).
+[package]
+name = "t2check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+tiling-core = { path = "../../../tiling-core" }
+substitution-tiling-transducers = "0.1.0"

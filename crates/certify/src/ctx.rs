@@ -5,9 +5,10 @@
 
 use std::collections::HashMap;
 
+use substitution_tiling_transducers::address::EdgeAddrSymbol;
 use substitution_tiling_transducers::builtin::BuiltinSystem;
-use substitution_tiling_transducers::combinatorial::{CombSystem, Transducer};
-use substitution_tiling_transducers::common::{LayerIndex, System, TileIndex};
+use substitution_tiling_transducers::combinatorial::{CombSystem, RecogniserSymbol, Transducer};
+use substitution_tiling_transducers::common::{DisplayViaSystem, LayerIndex, System, TileIndex};
 use substitution_tiling_transducers::geometric::{OutputDriver, TilePlacement};
 use tiling_core::{Tiling, TilingFamily};
 
@@ -28,8 +29,15 @@ pub struct Ctx<'a> {
     pub parents: HashMap<(LayerIndex, TileIndex), Vec<(TileIndex, usize)>>,
     /// Max circumradius of a base tile (centroid to farthest vertex).
     pub d_tile: f64,
-    /// Max centroid distance between edge-adjacent base tiles.
+    /// Max centroid distance between edge-adjacent base tiles, measured on a small patch.
     pub d_nb: f64,
+    /// The same maximum over every pair of base tiles and edges that the recogniser's start
+    /// transitions pair, each placed edge to edge. `d_nb` is checked to equal it, so the sample
+    /// did not miss the widest pair.
+    pub d_nb_all: f64,
+    /// Fingerprint of the neighbour transducer, independent of the numbering of its states
+    /// (see [`transducer_fingerprint`]).
+    pub tr_fingerprint: String,
     /// Canonical numbering of the transducer's DFA states: the library
     /// assigns state ids in hash order, which varies between processes,
     /// so keys use ids from a BFS over the DFA from its start state in
@@ -109,7 +117,30 @@ impl<'a> Ctx<'a> {
             }
         }
 
+        // The same constant from the recogniser: every start transition pairs an edge of one base
+        // tile with an edge of another; place the second against the first.
+        let rec = &sys.recogniser_fine;
+        let mut d_nb_all: f64 = 0.0;
+        for sym in rec.trans[&rec.start].keys() {
+            let RecogniserSymbol(
+                EdgeAddrSymbol::Initial { base_type: t, edge: e },
+                EdgeAddrSymbol::Initial { base_type: u, edge: f },
+            ) = *sym
+            else {
+                panic!("start transition of the recogniser is not on a pair of base-tile edges");
+            };
+            let p = od.place_default(t);
+            let q = od.place_next_to_tile(u, f, &p, e);
+            let (a, b) = (centroid(&od, &p), centroid(&od, &q));
+            d_nb_all = d_nb_all.max((a[0] - b[0]).hypot(a[1] - b[1]));
+        }
+        assert!(
+            (d_nb - d_nb_all).abs() <= 1e-9 * d_nb_all,
+            "the sampled neighbour distance {d_nb} is not the maximum {d_nb_all} over the recogniser's start transitions"
+        );
+
         let tr = &sys.tr;
+        let tr_fingerprint = transducer_fingerprint(tr, cs);
         let mut state_index: HashMap<usize, u16> = HashMap::new();
         let mut queue = std::collections::VecDeque::from([tr.start]);
         state_index.insert(tr.start, 0);
@@ -139,6 +170,8 @@ impl<'a> Ctx<'a> {
             parents,
             d_tile,
             d_nb,
+            d_nb_all,
+            tr_fingerprint,
             state_index,
         }
     }
@@ -185,4 +218,44 @@ impl<'a> Ctx<'a> {
             .map(Vec::as_slice)
             .unwrap_or(&[])
     }
+}
+
+/// A fingerprint of a transducer that does not depend on how its states are numbered (the library
+/// numbers them in hash order, differently in every process).
+///
+/// States are renumbered breadth first from the start state, taking the input symbols of each
+/// state in the order of their printed form. The text hashed has, for each state in that order, a
+/// line `S id A|N` and, for each input symbol in the same order, a line
+/// `T symbol > destination : outputs`; the hash is 64-bit FNV-1a over the UTF-8 bytes, printed as
+/// sixteen hex digits. `trcheck.py` computes the same value from an exported transducer.
+pub fn transducer_fingerprint(tr: &Transducer, cs: &CombSystem) -> String {
+    let name = |sym: &EdgeAddrSymbol| format!("{}", sym.display(cs));
+    let mut id: HashMap<usize, usize> = HashMap::from([(tr.start, 0)]);
+    let mut order = vec![tr.start];
+    let mut text = String::new();
+    let mut i = 0;
+    while i < order.len() {
+        let s = order[i];
+        i += 1;
+        text += &format!("S {} {}\n", id[&s], if tr.accept.contains(&s) { "A" } else { "N" });
+        let mut rows: Vec<(String, usize, String)> = tr.trans[&s]
+            .iter()
+            .map(|(sym, (dst, out))| (name(sym), *dst, out.iter().map(&name).collect::<Vec<_>>().join(" ")))
+            .collect();
+        rows.sort();
+        for (sym, dst, out) in rows {
+            let next = id.len();
+            let d = *id.entry(dst).or_insert_with(|| {
+                order.push(dst);
+                next
+            });
+            text += &format!("T {sym} > {d} : {out}\n");
+        }
+    }
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in text.bytes() {
+        h ^= u64::from(b);
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    format!("{h:016x}")
 }

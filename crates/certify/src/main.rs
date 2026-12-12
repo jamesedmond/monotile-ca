@@ -208,6 +208,10 @@ fn main() {
                 ctx.d_nb,
                 opts.region_factor * (f64::from(r) + 1.0) * ctx.d_nb
             );
+            println!(
+                "transducer fingerprint {}; neighbour distance {:.10} (sampled), {:.10} (all start transitions)",
+                ctx.tr_fingerprint, ctx.d_nb, ctx.d_nb_all
+            );
             let mut atlas = Atlas {
                 family: family_name(fam).to_string(),
                 radius: r,
@@ -246,6 +250,12 @@ fn main() {
                     stats.max_live_runs,
                     stats.max_stack,
                     t0.elapsed().as_secs_f64()
+                );
+                println!(
+                    "  type {}: prefixes merged into a configuration already visited: {} into non-leaves, {} into leaves",
+                    type_name(&ctx, ty.0),
+                    stats.merged_into_nonleaves,
+                    stats.merged_into_leaves
                 );
                 atlas.balls.extend(balls);
             }
@@ -395,6 +405,21 @@ fn main() {
             }
             println!("{} lines exploration, {} lines recomputed", da.len(), db.len());
         }
+        "fingerprint" => {
+            // The transducer this process built, as a fingerprint that does not depend on the
+            // numbering of states; compare with `trcheck.py` on an exported transducer.
+            for fam in [TilingFamily::Hat, TilingFamily::Spectre] {
+                let tiling = Tiling::new(fam);
+                let ctx = Ctx::new(&tiling);
+                println!(
+                    "{}: transducer fingerprint {}; neighbour distance {:.10} (sampled), {:.10} (all start transitions)",
+                    family_name(fam),
+                    ctx.tr_fingerprint,
+                    ctx.d_nb,
+                    ctx.d_nb_all
+                );
+            }
+        }
         "check-graph" => {
             // Faithfulness of an exploration graph: every node re-derived
             // from its path by the library's driver.
@@ -407,6 +432,7 @@ fn main() {
             let check_edges = !args.switches.contains("no-edges");
             let t0 = Instant::now();
             let rep = certify::validate::check_graph(&ctx, &graph, check_edges, true);
+            println!("transducer fingerprint {}; neighbour distance {:.10} (sampled), {:.10} (all start transitions)", ctx.tr_fingerprint, ctx.d_nb, ctx.d_nb_all);
             println!(
                 "graph {} (type {}, R={}): {} nodes checked, {} node mismatches, {} leaf errors, {} ball mismatches, {} nodes with wrong child symbol sets, {} edges checked, {} edge mismatches ({:.0}s)",
                 args.positional[2],
@@ -421,6 +447,12 @@ fn main() {
                 rep.edge_mismatches.len(),
                 t0.elapsed().as_secs_f64()
             );
+            println!(
+                "  leaves with a neighbour dropped by the region cutoff within R rings: {}; merged prefixes (incoming edges beyond the first): {} into non-leaves, {} into leaves",
+                rep.leaf_dropped.len(),
+                rep.merged_into_nonleaves,
+                rep.merged_into_leaves
+            );
             for id in rep.node_mismatches.iter().take(5) {
                 println!("  NODE MISMATCH {id}: path {:?}", graph.nodes[*id].path);
             }
@@ -434,7 +466,8 @@ fn main() {
                 && rep.leaf_errors.is_empty()
                 && rep.ball_mismatches.is_empty()
                 && rep.missing_children.is_empty()
-                && rep.edge_mismatches.is_empty();
+                && rep.edge_mismatches.is_empty()
+                && rep.leaf_dropped.is_empty();
             println!("graph verdict: {}", if ok { "FAITHFUL" } else { "NOT FAITHFUL" });
         }
         "validate" => {
@@ -534,6 +567,7 @@ fn main() {
             let t0 = Instant::now();
             let pctx = PatchCtx::new(&ctx, &record.root, radius);
             println!("patch radius {radius}: {} cells ({:.1}s)", pctx.cells(), t0.elapsed().as_secs_f64());
+            println!("transducer fingerprint {}", ctx.tr_fingerprint);
             let component = match args.flags.get("component").map(String::as_str) {
                 None | Some("all") => Component::All,
                 Some("farthest") => Component::Farthest,
@@ -548,6 +582,17 @@ fn main() {
                 flight.stop_reason,
                 t0.elapsed().as_secs_f64()
             );
+            if let (Some(a), Some(b)) = (flight.gens.first(), flight.gens.last()) {
+                // Net heading of the tracked centre in the root frame: says which object of a
+                // multi-object launch this component is.
+                let p0 = pctx.centroids[a.centre_cell as usize];
+                let p1 = pctx.centroids[b.centre_cell as usize];
+                println!(
+                    "flight heading: {:.2} degrees over {:.0} length units (centre tile, first to last generation)",
+                    (p1[1] - p0[1]).atan2(p1[0] - p0[0]).to_degrees().rem_euclid(360.0),
+                    (p1[0] - p0[0]).hypot(p1[1] - p0[1])
+                );
+            }
             let mut seeds: Vec<(certify::situation::Situation, String)> = Vec::new();
             let mut seen: HashSet<Vec<u8>> = HashSet::new();
             let mut last_new = 0u64;

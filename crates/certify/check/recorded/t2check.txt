@@ -1,0 +1,17 @@
+$ cargo run --release --manifest-path crates/certify/check/t2check/Cargo.toml
+hat: recogniser 114 states (7 accepting), 668 transitions; edge-address DFA 14 states
+  (Tot) product states explored 67; stuck pairs 0; illegal symbols read 0
+  (Co)  states unreachable from start 0; reachable states that cannot reach acceptance 0
+  (C)   transitions into acceptance 134; of which on an identical pair 0
+  (D)   transitions out of accepting states that leave acceptance or change the pair 0
+  (E)   transitions into acceptance not of the form (one parent type, two subtiles) 0
+  control: single-transition deletions that make (Tot) fail: 668 of 668
+  hypotheses (Tot), (Co), (C) of the lemma: HOLD
+spectre: recogniser 136 states (9 accepting), 817 transitions; edge-address DFA 11 states
+  (Tot) product states explored 74; stuck pairs 0; illegal symbols read 0
+  (Co)  states unreachable from start 0; reachable states that cannot reach acceptance 0
+  (C)   transitions into acceptance 232; of which on an identical pair 0
+  (D)   transitions out of accepting states that leave acceptance or change the pair 0
+  (E)   transitions into acceptance not of the form (one parent type, two subtiles) 0
+  control: single-transition deletions that make (Tot) fail: 817 of 817
+  hypotheses (Tot), (Co), (C) of the lemma: HOLD

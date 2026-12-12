@@ -1,0 +1,17 @@
+$ SINGULAR_KEY=addr crates/certify/check/singular/target/release/singular check hat "(tile hat):(subtile 0 of F0)" 24 2 3
+root (tile hat):(subtile 0 of F0)
+cells by repeating part of the address: [("0 of F0", 1098)]
+patch radius 24: 1098 cells, 1098 distinct addresses; directed edges whose run never accepts 568 (on 142 cells); edges leading to a tile with the cell's own address 2; one placement reached with two addresses 0
+geometry: directed edges used by two tiles 0; adjacencies not edge to edge 242; proper crossings of edges of different tiles 0 (counted once per grid box); interior vertices 5433 with corners not summing to 360 degrees 223; clockwise tiles 0
+R=2: atlas balls 118; cells checked 860; found in the atlas 847; balls containing an adjacency that never accepts 248, of which found 235; distinct balls in the patch 131
+  MISSING: cell 0 at distance 0 address (tile hat):(subtile 0 of F0)
+  MISSING: cell 1 at distance 1 address (tile hat)(subtile 0 of F0)(subtile 0 of H0)(subtile 1 of F0):(subtile 0 of F0)
+  MISSING: cell 2 at distance 1 address (tile hat)(subtile 0 of F0)(subtile 0 of P)(subtile 5 of H0)(subtile 1 of F0):(subtile 0 of F0)
+  MISSING: cell 3 at distance 1 address (tile hat)(subtile 2 of H0)(subtile 1 of F0):(subtile 0 of F0)
+  MISSING: cell 4 at distance 1 address (tile hat)(subtile 1 of F0):(subtile 0 of F0)
+R=3: atlas balls 195; cells checked 778; found in the atlas 755; balls containing an adjacency that never accepts 323, of which found 300; distinct balls in the patch 218
+  MISSING: cell 0 at distance 0 address (tile hat):(subtile 0 of F0)
+  MISSING: cell 1 at distance 1 address (tile hat)(subtile 0 of F0)(subtile 0 of H0)(subtile 1 of F0):(subtile 0 of F0)
+  MISSING: cell 2 at distance 1 address (tile hat)(subtile 0 of F0)(subtile 0 of P)(subtile 5 of H0)(subtile 1 of F0):(subtile 0 of F0)
+  MISSING: cell 3 at distance 1 address (tile hat)(subtile 2 of H0)(subtile 1 of F0):(subtile 0 of F0)
+  MISSING: cell 4 at distance 1 address (tile hat)(subtile 1 of F0):(subtile 0 of F0)

@@ -1,0 +1,3 @@
+$ cargo run --release --manifest-path crates/certify/check/leaflift/Cargo.toml -- 10 spectre 8 4
+  example: leaf at spectre < 0 of Psi < 7 of Psi < 7 of Psi < 7 of Psi (361 tiles in the ball, 834 in-ball adjacencies not accepted); every edge accepted 3 level(s) higher at spectre < 0 of Psi < 7 of Psi < 7 of Psi < 7 of Psi < 1 of Theta < 3 of Gamma < 0 of Gamma; balls equal
+spectre centre spectre R=10: nodes 6019; leaves 5409; with an unaccepted in-ball adjacency 5409; lifted to a supertile with every edge accepted 5409 (no lift within 8 levels: 0); extra levels needed [(1, 534), (2, 3964), (3, 911)]; lifted balls compared 104549; differing from the leaf's ball 0 (on 0 leaves); anomalies in leaf structure 0; distinct balls among the leaves 1205

@@ -1,0 +1,45 @@
+$ python3 crates/certify/check/cocycle-frames/cocycle_frames.py
+hat-A-s21-k4-R9: 381 states, 1089 transitions (807 with a nonzero rotation index); 10 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 8; frame 0 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-worms-trevorrow-k4-R9: 326 states, 644 transitions (328 with a nonzero rotation index); 8 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 8; frame 180 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-wake-gabbay-k4-R9: 134 states, 449 transitions (318 with a nonzero rotation index); 15 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 15; frame 300 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-s33-k4-R9: 380 states, 1072 transitions (830 with a nonzero rotation index); 14 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 18; frame 180 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-B-s22-k4-R10: 381 states, 1340 transitions (1079 with a nonzero rotation index); 32 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 18; frame 120 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-A-lane345-capture-k4-R9: 630 states, 1621 transitions (1044 with a nonzero rotation index); 18 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 11; frame 180 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-C-s23-lane105-k4-R11: 257 states, 801 transitions (690 with a nonzero rotation index); 24 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 20; frame 120 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-C-s23-lane345a-k4-R11: 381 states, 1582 transitions (1162 with a nonzero rotation index); 31 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 18; frame 240 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+hat-C-s23-lane345b-k4-R11: 381 states, 1582 transitions (1162 with a nonzero rotation index); 31 distinct offsets recovered, each the only candidate with |b| <= 2000, largest coefficient 18; frame 240 degrees
+   along A  : along [2.139676, 2.144209]  across [-0.004438355, 0.000000000]   exact (((3340, 0), 7), ((6216, 0), 13), ((0, -4), 7), ((0, 0), 1))
+   along A+B: along [2.139680, 2.144205]  across [0.000000000, 0.004447750]   exact (((5384, 0), 7), ((10020, 0), 13), ((0, 0), 1), ((0, 12), 13))
+extremes along A  : hat-worms-trevorrow-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-wake-gabbay-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-s33-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-B-s22-k4-R10 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-A-lane345-capture-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-C-s23-lane105-k4-R11 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-C-s23-lane345a-k4-R11 EQUAL TO hat-A-s21-k4-R9
+extremes along A  : hat-C-s23-lane345b-k4-R11 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-worms-trevorrow-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-wake-gabbay-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-s33-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-B-s22-k4-R10 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-A-lane345-capture-k4-R9 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-C-s23-lane105-k4-R11 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-C-s23-lane345a-k4-R11 EQUAL TO hat-A-s21-k4-R9
+extremes along A+B: hat-C-s23-lane345b-k4-R11 EQUAL TO hat-A-s21-k4-R9
+RESULT: all certificates have the same four extremes in each frame

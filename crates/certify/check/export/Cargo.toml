@@ -1,0 +1,14 @@
+# Writes the library's recogniser, transducer, tables and base polygons to files, for the Python
+# checks in this directory (see ../README.md).
+[package]
+name = "t1export"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+tiling-core = { path = "../../../tiling-core" }
+substitution-tiling-transducers = "0.1.0"
+serde_json = "1"

@@ -1,0 +1,51 @@
+$ python3 crates/certify/check/gcheck/review/corrupt.py out/automata spectre
+--- baseline (the exported automata)
+    gcheck (Sym): ok [136 pairs; 0 failures] []
+    gcheck (V):   ok [77 accepted chains; 7856 product states; 0 failures] []
+    gcheck (Cn):  ok [{1: 1, 2: 106, 3: 115}] []
+    gcheck (E):   ok [14 tried, longest 2, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 0 []; (Cn) not connected 0; (Tot) stuck 0, illegal 0; (P) primitive power 2
+--- baseline, transducer rebuilt
+    gcheck (Sym): ok [136 pairs; 0 failures] []
+    gcheck (V):   ok [77 accepted chains; 7856 product states; 0 failures] []
+    gcheck (Cn):  ok [{1: 1, 2: 106, 3: 115}] []
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 150, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [14 tried, longest 2, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 0 []; (Cn) not connected 0; (Tot) stuck 0, illegal 0; (P) primitive power 2
+--- X1 corner-angle conventions (gcheck.vertex_check with altered angle tables)
+    angle of vertex j taken from vertex j+1: fails [639 failures, 27 accepted chains]
+    angle of vertex j taken from vertex j-1: fails [639 failures, 30 accepted chains]
+    angles in reverse order: fails [630 failures, 27 accepted chains]
+    angles as exterior (12 - a): fails [225 failures, 37 accepted chains]
+    reviewer's (V) walking the other way (b_i = f_i - 1): 387 violations, 30 accepted chains
+--- X2 (E) with transitions on the nest's symbol removed from the transducer
+    one non-accepting state's transition on (subtile 2 of Delta) deleted, all 13: gcheck (E) still reports ok in 0
+    every transition on (subtile 2 of Delta) deleted: gcheck (E) FAIL [14 tried, 27 failures]
+--- X3 doubled world: every metatile child has a ghost twin at the same placement, bits must agree
+    gcheck (Sym): ok [136 pairs; 0 failures] []
+    gcheck (V):   ok [77 accepted chains; 7856 product states; 0 failures] []
+    gcheck (Cn):  FAIL [{1: 1, 2: 212, 3: 230}] [(2, 'Delta'), (2, 'Gamma'), (2, 'Lambda'), (2, 'Phi')]
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 223, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [23 tried, longest 2, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 0 []; (Cn) not connected 18; (Tot) stuck 0, illegal 0; (P) primitive power 2
+--- X5 doubled world with the ghost bit flipped on every entry into acceptance
+    gcheck (Sym): ok [136 pairs; 0 failures] []
+    gcheck (V):   FAIL [44 accepted chains; 7856 product states; 297 failures] [('a closed chain ends on a different address', 297)]
+    gcheck (Cn):  ok [{1: 1, 2: 212, 3: 230}] []
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 223, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [23 tried, longest 2, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 297 [('full turn on another address', 297)]; (Cn) not connected 0; (Tot) stuck 0, illegal 0; (P) primitive power 2
+    (115 sibling pairs (type, i, j) enter acceptance in the metatile layer)
+--- X4 branched double cover: ghost bits differ across children 0, 1 of Delta
+    gcheck (Sym): ok [136 pairs; 0 failures] []
+    gcheck (V):   FAIL [77 accepted chains; 7961 product states; 99 failures] [('a closed chain ends on a different address', 99)]
+    gcheck (Cn):  FAIL [{1: 1, 2: 212, 3: 230}] [(2, 'Gamma'), (2, 'Lambda'), (2, 'Phi'), (2, 'Pi')]
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 223, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [23 tried, longest 2, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 99 [('full turn on another address', 99)]; (Cn) not connected 16; (Tot) stuck 0, illegal 0; (P) primitive power 2
+--- X4 over all 115 sibling pairs, by the checks that fail: {'V Cn ': 115}

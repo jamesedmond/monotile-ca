@@ -529,6 +529,17 @@ impl Config {
         })
     }
 
+    /// Slots dropped by the region cutoff on tiles within `r` rings. A leaf needs every neighbour
+    /// of every such tile named, so this must be zero on every leaf; `explore` refuses a leaf on
+    /// which it is not (the region would be too small).
+    pub fn dropped_within(&self, r: u32) -> usize {
+        self.tiles
+            .iter()
+            .filter(|t| t.dist <= r)
+            .map(|t| t.slots.iter().filter(|s| matches!(s, Slot::Outside)).count())
+            .sum()
+    }
+
     pub fn live_runs(&self) -> usize {
         self.tiles
             .iter()
@@ -684,6 +695,11 @@ pub struct ExploreStats {
     pub max_tiles: usize,
     pub max_live_runs: usize,
     pub max_stack: usize,
+    /// Address prefixes that reached a configuration already visited (equal keys), counted by
+    /// whether that configuration is a leaf. A merge into a non-leaf is the only place where the
+    /// continuations of one prefix stand in for those of another.
+    pub merged_into_leaves: u64,
+    pub merged_into_nonleaves: u64,
 }
 
 pub struct ExploreOpts {
@@ -796,6 +812,13 @@ pub fn explore(
             );
         }
         if cfg.is_leaf(r) {
+            let dropped = cfg.dropped_within(r);
+            if dropped > 0 {
+                return Err(format!(
+                    "leaf with {dropped} neighbour(s) of tiles within {r} rings dropped by the region cutoff (level {}, path {:?}): region too small",
+                    cfg.level, cfg.path
+                ));
+            }
             stats.leaves += 1;
             let ball = cfg.ball(ctx, r)?;
             if opts.dump {
@@ -813,6 +836,13 @@ pub fn explore(
             let (new, cid) = visit(child.key(ctx), &child.path, &mut nodes);
             if opts.dump {
                 nodes[id].children.push((p.0, s, cid));
+            }
+            if !new {
+                if child.is_leaf(r) {
+                    stats.merged_into_leaves += 1;
+                } else {
+                    stats.merged_into_nonleaves += 1;
+                }
             }
             if new {
                 stack.push((child, cid));

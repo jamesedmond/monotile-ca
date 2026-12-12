@@ -1,0 +1,3 @@
+$ cargo run --release --manifest-path crates/certify/check/export/Cargo.toml -- out/automata
+hat: recogniser 114 states; 10 refined and 7 unrefined tile types; written to out/automata
+spectre: recogniser 136 states; 10 refined and 3 unrefined tile types; written to out/automata

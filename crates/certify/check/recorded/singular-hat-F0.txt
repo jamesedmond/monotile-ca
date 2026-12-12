@@ -1,0 +1,8 @@
+$ cargo run --release --manifest-path crates/certify/check/singular/Cargo.toml -- check hat "(tile hat)(subtile 0 of F0):(subtile 5 of F0)" 64 9 10 11
+root (tile hat)(subtile 0 of F0):(subtile 5 of F0)
+cells by repeating part of the address: [("5 of F0", 2444), ("8 of H1", 11820)]
+patch radius 64: 14264 cells, 14264 distinct addresses; directed edges whose run never accepts 2640 (on 660 cells); edges leading to a tile with the cell's own address 0; one placement reached with two addresses 0
+geometry: directed edges used by two tiles 0; adjacencies not edge to edge 0; proper crossings of edges of different tiles 0 (counted once per grid box); interior vertices 78707 with corners not summing to 360 degrees 0; clockwise tiles 0
+R=9: atlas balls 1081; cells checked 10187; found in the atlas 10187; balls containing an adjacency that never accepts 3150, of which found 3150; distinct balls in the patch 1081
+R=10: atlas balls 1282; cells checked 9786; found in the atlas 9786; balls containing an adjacency that never accepts 3290, of which found 3290; distinct balls in the patch 1282
+R=11: atlas balls 1504; cells checked 9428; found in the atlas 9428; balls containing an adjacency that never accepts 3406, of which found 3406; distinct balls in the patch 1504

@@ -1,0 +1,52 @@
+$ python3 crates/certify/check/gcheck/review/corrupt.py out/automata hat
+--- baseline (the exported automata)
+    gcheck (Sym): ok [114 pairs; 0 failures] []
+    gcheck (V):   ok [83 accepted chains; 7096 product states; 0 failures] []
+    gcheck (Cn):  ok [{1: 12, 2: 55, 3: 55}] []
+    gcheck (E):   ok [29 tried, longest 4, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 0 []; (Cn) not connected 0; (Tot) stuck 0, illegal 0; (P) primitive power 3
+--- baseline, transducer rebuilt
+    gcheck (Sym): ok [114 pairs; 0 failures] []
+    gcheck (V):   ok [83 accepted chains; 7096 product states; 0 failures] []
+    gcheck (Cn):  ok [{1: 12, 2: 55, 3: 55}] []
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 142, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [29 tried, longest 4, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 0 []; (Cn) not connected 0; (Tot) stuck 0, illegal 0; (P) primitive power 3
+--- X1 corner-angle conventions (gcheck.vertex_check with altered angle tables)
+    angle of vertex j taken from vertex j+1: fails [504 failures, 33 accepted chains]
+    angle of vertex j taken from vertex j-1: fails [532 failures, 34 accepted chains]
+    angles in reverse order: fails [539 failures, 31 accepted chains]
+    angles as exterior (12 - a): fails [189 failures, 43 accepted chains]
+    hat and antihat angle tables exchanged: fails [350 failures]
+    reviewer's (V) walking the other way (b_i = f_i - 1): 322 violations, 34 accepted chains
+--- X2 (E) with transitions on the nest's symbol removed from the transducer
+    one non-accepting state's transition on (subtile 4 of F0) deleted, all 28: gcheck (E) still reports ok in 0
+    every transition on (subtile 4 of F0) deleted: gcheck (E) FAIL [25 tried, 49 failures]
+--- X3 doubled world: every metatile child has a ghost twin at the same placement, bits must agree
+    gcheck (Sym): ok [114 pairs; 0 failures] []
+    gcheck (V):   ok [83 accepted chains; 7096 product states; 0 failures] []
+    gcheck (Cn):  FAIL [{1: 12, 2: 110, 3: 110}] [(2, 'F0'), (2, 'F1'), (2, 'F2'), (2, 'H0')]
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 214, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [48 tried, longest 4, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 0 []; (Cn) not connected 14; (Tot) stuck 0, illegal 0; (P) primitive power 3
+--- X5 doubled world with the ghost bit flipped on every entry into acceptance
+    gcheck (Sym): ok [114 pairs; 0 failures] []
+    gcheck (V):   FAIL [72 accepted chains; 7396 product states; 140 failures] [('a closed chain ends on a different address', 140)]
+    gcheck (Cn):  FAIL [{1: 12, 2: 110, 3: 110}] [(2, 'F0'), (2, 'F1'), (2, 'F2'), (2, 'P')]
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 214, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [48 tried, longest 4, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 140 [('full turn on another address', 140)]; (Cn) not connected 10; (Tot) stuck 0, illegal 0; (P) primitive power 3
+    (55 sibling pairs (type, i, j) enter acceptance in the metatile layer)
+--- X4 branched double cover: ghost bits differ across children 0, 1 of F0
+    gcheck (Sym): ok [114 pairs; 0 failures] []
+    gcheck (V):   FAIL [83 accepted chains; 8100 product states; 56 failures] [('a closed chain ends on a different address', 56)]
+    gcheck (Cn):  FAIL [{1: 12, 2: 110, 3: 110}] [(2, 'F0'), (2, 'F1'), (2, 'F2'), (2, 'H0')]
+    transducer rebuilt from this recogniser (trcheck's construction): {'states': 218, 'A1_mixed': 0, 'A2_bad': 0, 'max_pending': 2, 'K_bad': 0}
+    gcheck (E):   ok [52 tried, longest 4, 0 never accept, 0 other failures]
+    t1check label check: passes []
+    reviewer: (V) violations 56 [('full turn on another address', 56)]; (Cn) not connected 14; (Tot) stuck 0, illegal 0; (P) primitive power 3
+--- X4 over all 55 sibling pairs, by the checks that fail: {'V Cn ': 55}

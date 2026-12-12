@@ -1,0 +1,31 @@
+$ python3 crates/certify/check/gcheck/gcheck.py out/automata spectre --controls --patch 5 --overlap 5
+spectre: recogniser 136 states, 817 transitions; transducer 150 states
+  corner angles of the spectre in units of 30 degrees: [3, 4, 9, 4, 3, 8, 3, 8, 3, 4, 6, 4, 9, 4]
+  (P) base polygons simple, anticlockwise, corners multiples of 30 degrees from 90 to 270 (exact): ok
+  (P) the substitution on the refined types is primitive: ok [first positive power 2]
+  (P) the nest (subtile 2 of Delta) is a legal cycle of types: ok
+  what the theorem takes from the other programs, re-run on these files:
+    soundness: the label check of t1check passes: ok
+    (Tot) the recogniser reads every legal edge address and no other [74 nodes, 0 stuck, 0 illegal]: ok
+    (M) the transducer is the machine rebuilt from this recogniser (trcheck's construction): ok
+    (A2) every accepting set is one possibility with nothing pending: ok
+    (K) accepting transducer states copy their input and stay accepting: ok
+  (Sym) the accepted language is symmetric: ok [136 pairs of states walked]
+  (E) after any legal address under the nest, reading (subtile 2 of Delta) for ever reaches acceptance: ok [14 states of the transducer tried, 0 never accepting, 0 other failures, longest run 2 symbols]
+  (V) every vertex closes at one full turn, on the same address: ok [chains of first symbols: 87 closed, 431 misclosed, 96 overshoot; 7856 product states; chains on which every pair comes to be accepted: 77 closed (37 with 2 tiles, 32 with 3 tiles, 8 with 4 tiles), 0 misclosed, 0 overshoot]
+  (X) cross-check: the corner chains of the placed 5-fold deflations are accepted closed chains: ok [511332 interior corners walked from positions alone, 77 distinct chains, 0 accepted chains not seen at this depth]
+  (Cn) the children of every type are joined at every level: ok [state sets by length distinct up to level 3, then as level 3; joined pairs of children by level: {1: 1, 2: 106, 3: 115}]
+  info: pairs of children sharing an edge in the library's tables: 1 (tiles in metatiles), 106 (metatiles in metatiles); the pairs joined at level 1 are the first set: True; at level 2 the second: True; at level 3: False (9 more, 0 fewer)
+  info: nests of period one, and whether (E) holds for them: (subtile 2 of Delta) yes, (subtile 0 of Gamma) no, (subtile 3 of Phi) no, (subtile 6 of Phi) yes, (subtile 1 of Psi) no, (subtile 5 of Psi) no, (subtile 7 of Psi) no, (subtile 4 of Sigma) no
+  (O) brute force, floating point: in the 5-fold deflations no sample point of a tile lies inside another tile: ok [39050 tiles, 221248 ordered pairs with overlapping bounding boxes]
+  (O) control, one tile of each patch moved: detected [53 overlapping pairs]
+  controls (each must make the named check fail):
+    (E) on the nest (subtile 7 of Psi): fails as it must [15 of 23 pairs never accept]
+    (E) on the nest (subtile 7 of Pi) (subtile 7 of Xi): fails as it must [16 of 32 pairs never accept]
+    (E) with the transition on (subtile 2 of Delta) deleted from one non-accepting state, all 13: 13 detected, 0 missed
+    (V) with one corner angle changed by 30 degrees, all 28: 28 detected, 0 missed
+    redirect one transition to the next state, all 817, by the checks that fail (the transducer is not rebuilt): Sym 392, Sym+V 369, none 56
+      of the 56 that pass all three, the label check of t1check rejects 56
+    delete one transition, all 817, by the checks that fail (the transducer is not rebuilt): Sym 744, none 73
+      of the 73 that pass all three, the label check of t1check rejects 0 (a deleted transition leaves soundness intact; every deletion fails (Tot), t2check)
+  spectre: ALL CHECKS PASS

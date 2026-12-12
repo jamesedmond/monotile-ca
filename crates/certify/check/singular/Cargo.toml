@@ -1,0 +1,14 @@
+# Stand-alone check: every ball of a patch that contains a boundary between infinite supertiles
+# against the atlas (see README.md).
+[package]
+name = "singular"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+certify = { path = "../.." }
+tiling-core = { path = "../../../tiling-core" }
+substitution-tiling-transducers = "=0.1.0"

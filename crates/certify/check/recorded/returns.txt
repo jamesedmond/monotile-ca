@@ -1,0 +1,50 @@
+$ python3 crates/certify/check/cocycle-frames/returns.py hat-A-s21-k4-R9 out/returns/hat-B.json out/returns/hat-A-capture.json out/returns/hat-C-0.json out/returns/hat-C-1.json out/returns/hat-C-2.json out/returns/spectre-0.json out/returns/spectre-1.json out/returns/spectre-second.json hat-worms-trevorrow-k4-R9 hat-wake-gabbay-k4-R9 hat-s33-k4-R9
+hat-A-s21-k4-R9: flight of 672 transitions over 163 situations; printed interval [45.4895, 45.6084], along [2.139676, 2.144209]
+   visits to one situation: 1596 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 45.4895 to 45.5351, least advance 2.139676 per generation, shortest return 42
+   different situations at least 26 generations apart: 208032 pairs, 186055 outside (89%); centre within 6.53 units across the fitted line of the path
+   first to last generation: situations 0 -> 28, heading 45.5749, inside the interval
+hat-B: flight of 670 transitions over 163 situations; printed interval [165.4895, 165.6084], along [2.139676, 2.144209]
+   visits to one situation: 1582 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 165.4895 to 165.5351, least advance 2.139676 per generation, shortest return 42
+   different situations at least 26 generations apart: 206753 pairs, 190973 outside (92%); centre within 13.13 units across the fitted line of the path
+   first to last generation: situations 0 -> 26, heading 165.5265, inside the interval
+hat-A-capture: flight of 509 transitions over 121 situations; printed interval [225.4895, 225.6084], along [2.139676, 2.144209]
+   visits to one situation: 1541 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 225.4895 to 225.6084, least advance 2.139676 per generation, shortest return 26
+   different situations at least 26 generations apart: 115829 pairs, 106095 outside (92%); centre within 8.31 units across the fitted line of the path
+   first to last generation: situations 0 -> 1, heading 225.3592, OUTSIDE the interval
+hat-C-0: flight of 632 transitions over 146 situations; printed interval [165.4895, 165.6084], along [2.139676, 2.144209]
+   visits to one situation: 1840 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 165.4895 to 165.6084, least advance 2.139676 per generation, shortest return 26
+   different situations at least 26 generations apart: 182688 pairs, 169406 outside (93%); centre within 17.95 units across the fitted line of the path
+   first to last generation: situations 0 -> 99, heading 165.2503, OUTSIDE the interval
+hat-C-1: flight of 608 transitions over 171 situations; printed interval [285.4895, 285.6084], along [2.139676, 2.144209]
+   visits to one situation: 1277 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 285.4895 to 285.5351, least advance 2.139676 per generation, shortest return 42
+   different situations at least 26 generations apart: 168959 pairs, 157793 outside (93%); centre within 12.67 units across the fitted line of the path
+   first to last generation: situations 0 -> 109, heading 285.5099, inside the interval
+hat-C-2: flight of 597 transitions over 164 situations; printed interval [285.4895, 285.6084], along [2.139676, 2.144209]
+   visits to one situation: 1149 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 285.5177 to 285.5351, least advance 2.140747 per generation, shortest return 68
+   different situations at least 26 generations apart: 162729 pairs, 150108 outside (92%); centre within 12.64 units across the fitted line of the path
+   first to last generation: situations 0 -> 21, heading 285.9299, OUTSIDE the interval
+spectre-0: flight of 673 transitions over 306 situations; printed interval [47.7448, 48.1374], along [1.580719, 1.586573]
+   visits to one situation: 515 pairs, 0 outside the printed extremes; headings 47.9982 to 48.1362, least advance 1.583273 per generation, shortest return 32
+   different situations at least 26 generations apart: 209761 pairs, 188774 outside (90%); centre within 12.08 units across the fitted line of the path
+   first to last generation: situations 0 -> 169, heading 48.0477, inside the interval
+spectre-1: flight of 672 transitions over 353 situations; printed interval [347.7448, 348.1374], along [1.580719, 1.586573]
+   visits to one situation: 422 pairs, 0 outside the printed extremes; headings 347.9982 to 348.1362, least advance 1.583273 per generation, shortest return 32
+   different situations at least 26 generations apart: 209206 pairs, 185591 outside (89%); centre within 13.10 units across the fitted line of the path
+   first to last generation: situations 0 -> 278, heading 348.1056, inside the interval
+spectre-second: flight of 410 transitions over 260 situations; printed interval [206.9589, 207.5126], along [1.544197, 1.551708]
+   visits to one situation: 172 pairs, 0 outside the printed extremes; headings 207.1679 to 207.1871, least advance 1.549075 per generation, shortest return 124
+   different situations at least 26 generations apart: 74133 pairs, 68890 outside (93%); centre within 10.94 units across the fitted line of the path
+   first to last generation: situations 0 -> 200, heading 207.1101, inside the interval
+hat-worms-trevorrow-k4-R9: flight of 584 transitions over 192 situations; printed interval [225.4895, 225.6087], along [2.139680, 2.144205]
+   visits to one situation: 1005 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 225.5177 to 225.5351, least advance 2.140750 per generation, shortest return 68
+   different situations at least 26 generations apart: 155515 pairs, 146666 outside (94%); centre within 6.07 units across the fitted line of the path
+   first to last generation: situations 0 -> 50, heading 225.2675, OUTSIDE the interval
+hat-wake-gabbay-k4-R9: flight of 552 transitions over 111 situations; printed interval [345.4895, 345.6084], along [2.139676, 2.144209]
+   visits to one situation: 1685 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 345.4895 to 345.6084, least advance 2.139676 per generation, shortest return 26
+   different situations at least 26 generations apart: 137443 pairs, 129649 outside (94%); centre within 11.98 units across the fitted line of the path
+   first to last generation: situations 0 -> 37, heading 345.2289, OUTSIDE the interval
+hat-s33-k4-R9: flight of 580 transitions over 158 situations; printed interval [225.4895, 225.6084], along [2.139676, 2.144209]
+   visits to one situation: 1235 pairs, 0 outside the printed extremes, 0 outside the exact cone; headings 225.4895 to 225.5351, least advance 2.139676 per generation, shortest return 42
+   different situations at least 26 generations apart: 153055 pairs, 140198 outside (92%); centre within 13.15 units across the fitted line of the path
+   first to last generation: situations 0 -> 4, heading 225.2883, OUTSIDE the interval
+RESULT: every pair of visits to one situation is inside

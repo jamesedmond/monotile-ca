@@ -1,0 +1,6 @@
+$ cargo run --release --manifest-path crates/certify/check/singular/Cargo.toml -- check spectre "(tile spectre)(subtile 0 of Xi):(subtile 7 of Pi)(subtile 7 of Xi)" 64 9
+root (tile spectre)(subtile 0 of Xi):(subtile 7 of Pi)(subtile 7 of Xi)
+cells by repeating part of the address: [("0 of Gamma", 9152), ("7 of Pi < 7 of Xi", 2387), ("7 of Xi < 7 of Pi", 2368)]
+patch radius 64: 13907 cells, 13907 distinct addresses; directed edges whose run never accepts 4572 (on 1141 cells); edges leading to a tile with the cell's own address 0; one placement reached with two addresses 0
+geometry: directed edges used by two tiles 0; adjacencies not edge to edge 0; proper crossings of edges of different tiles 0 (counted once per grid box); interior vertices 76743 with corners not summing to 360 degrees 0; clockwise tiles 0
+R=9: atlas balls 991; cells checked 9929; found in the atlas 9929; balls containing an adjacency that never accepts 4543, of which found 4543; distinct balls in the patch 991

@@ -1,0 +1,14 @@
+# Stand-alone check: every leaf's ball of the atlas exploration against the ball rebuilt from
+# accepted neighbours inside a higher supertile (see README.md).
+[package]
+name = "leaflift"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+certify = { path = "../.." }
+tiling-core = { path = "../../../tiling-core" }
+substitution-tiling-transducers = "=0.1.0"

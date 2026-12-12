@@ -55,11 +55,18 @@ impl Run {
     }
 }
 
-/// Structural facts about a transducer that the atlas model relies on,
-/// checked rather than assumed: non-accepting transitions emit nothing
-/// (so a pending query carries no buffered output), accepting
-/// transitions emit exactly one symbol (copying), and every accepting
-/// state only leads to accepting states.
+/// Structural counts for a transducer, printed by `certify dfa`.
+///
+/// What the atlas relies on is that accepting transitions emit exactly
+/// one symbol (copying) and that accepting states lead only to accepting
+/// states: `accepting_noncopy_transitions` and `accepting_leaves_accept`
+/// must be zero. (`accepting_noncopy_transitions` tests the output
+/// length only, not that the symbol is the input.)
+///
+/// `pending_emit_transitions` is not zero on the hat or the spectre:
+/// most transitions between non-accepting states emit output, and the
+/// atlas uses it (a run identifies its neighbour on its first emitted
+/// symbol, before acceptance).
 pub struct DfaFacts {
     pub states: usize,
     pub accepting: usize,

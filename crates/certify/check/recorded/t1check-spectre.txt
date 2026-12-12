@@ -1,0 +1,40 @@
+$ python3 crates/certify/check/t1check/t1check.py out/automata spectre --controls 200 --patch 5
+spectre: rotation order 12; base edge types ['0']; metatile edge types ['1', '2']; the metatile shapes whose outlines close form a space of dimension 2
+  R0 the deflation reflects: the basis shapes are real multiples of fixed roots of unity: ok
+  R1 every tile outline closes in the general shapes (3 tiles): ok
+  R2 the deflation into spectres acts linearly on positions (all 2 edge types agree): ok
+  R2 the deflation into meta acts linearly on positions (all 2 edge types agree): ok
+  R3 diagrams into spectres: every subtile placed, outline closes, areas add up under the true shapes: ok
+  R3 diagrams into spectres: the image of each vertex of the parent is the matching point of the diagram: ok
+  R4 diagrams into spectres: every entry of the library's adjacency table is a pair of coincident edges (76 entries): ok
+  R4 diagrams into spectres: paired edges have one edge type and opposite senses: ok
+  R3 diagrams into meta: every subtile placed, outline closes, areas add up under the true shapes: ok
+  R3 diagrams into meta: the image of each vertex of the parent is the matching point of the diagram: ok
+  R4 diagrams into meta: every entry of the library's adjacency table is a pair of coincident edges (360 entries): ok
+  R4 diagrams into meta: paired edges have one edge type and opposite senses: ok
+  R5 the refined system is the unrefined one with tiles renamed (subtile lists and adjacency tables): ok
+  recogniser: 136 states, 9 accepting, 817 transitions
+  L0 every state is reachable and has one depth class (start; after one symbol; deeper): ok
+  L1 every state has one pair of tile types: ok
+  L2 symbols are consistent with the tile types of their source states: ok
+  L3 accepting states pair a tile type with itself, in the metatile layer: ok
+  L4 every state receives a label: ok
+  T  every transition is consistent with the deflation diagrams (755 transitions): ok
+  G  every start transition leads to the label that glues its two edges (62 transitions): ok
+  info: distinct (layer, tile types, label) among 135 states: 135 (groups sharing one: 0); non-accepting states labelled identity with equal types: 0
+  controls (single corruptions of the recogniser; each must be rejected; counts are by the first check that fails):
+    redirect a transition to a random state, 200 trials: L0 38, L1 161, T 1
+    redirect a start transition to a random state, 200 trials: G 22, L0 178
+    make a random state accepting, 200 trials: L3 195, T 5
+    redirect a transition to another state of the same depth class and tile types, all 2192: G 1394, L0 96, T 702
+    the frame map of the reflecting deflation altered (rotation not negated): T fails on 259 transitions, G on 13
+    the frame map of the reflecting deflation altered (no conjugation): T fails on 281 transitions, G on 18
+    the frame map of the reflecting deflation altered (no reflection): T fails on 281 transitions, G on 18
+    the frame map of the reflecting deflation altered (conjugation before the linear part): T fails on 281 transitions, G on 18
+    metatile edges taken as the paths of base edges they bound (1 parameter in place of 2): the deflation into meta is not linear, edge types ['2'] disagree
+  P  1-fold deflations placed by the diagrams: 10 tiles, 140 tile edges, 8 shared with another tile, 132 on the boundary; recogniser accepts 8 pairs; no two tiles share a placement or a directed edge, the two sets of pairs agree, every tile is anticlockwise and the corners sum to 360 degrees at each of 3 interior vertices: ok
+  P  2-fold deflations placed by the diagrams: 80 tiles, 1120 tile edges, 708 shared with another tile, 412 on the boundary; recogniser accepts 708 pairs; no two tiles share a placement or a directed edge, the two sets of pairs agree, every tile is anticlockwise and the corners sum to 360 degrees at each of 283 interior vertices: ok
+  P  3-fold deflations placed by the diagrams: 630 tiles, 8820 tile edges, 7204 shared with another tile, 1616 on the boundary; recogniser accepts 7204 pairs; no two tiles share a placement or a directed edge, the two sets of pairs agree, every tile is anticlockwise and the corners sum to 360 degrees at each of 2981 interior vertices: ok
+  P  4-fold deflations placed by the diagrams: 4960 tiles, 69440 tile edges, 62724 shared with another tile, 6716 on the boundary; recogniser accepts 62724 pairs; no two tiles share a placement or a directed edge, the two sets of pairs agree, every tile is anticlockwise and the corners sum to 360 degrees at each of 26411 interior vertices: ok
+  P  5-fold deflations placed by the diagrams: 39050 tiles, 546700 tile edges, 518380 shared with another tile, 28320 on the boundary; recogniser accepts 518380 pairs; no two tiles share a placement or a directed edge, the two sets of pairs agree, every tile is anticlockwise and the corners sum to 360 degrees at each of 220149 interior vertices: ok
+  spectre: ALL CHECKS PASS

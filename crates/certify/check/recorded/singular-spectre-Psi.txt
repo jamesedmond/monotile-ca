@@ -1,0 +1,8 @@
+$ cargo run --release --manifest-path crates/certify/check/singular/Cargo.toml -- check spectre "(tile spectre)(subtile 0 of Psi):(subtile 7 of Psi)" 64 9 10 11
+root (tile spectre)(subtile 0 of Psi):(subtile 7 of Psi)
+cells by repeating part of the address: [("4 of Sigma", 11519), ("7 of Psi", 2387)]
+patch radius 64: 13906 cells, 13906 distinct addresses; directed edges whose run never accepts 3056 (on 764 cells); edges leading to a tile with the cell's own address 0; one placement reached with two addresses 0
+geometry: directed edges used by two tiles 0; adjacencies not edge to edge 0; proper crossings of edges of different tiles 0 (counted once per grid box); interior vertices 76742 with corners not summing to 360 degrees 0; clockwise tiles 0
+R=9: atlas balls 991; cells checked 9929; found in the atlas 9929; balls containing an adjacency that never accepts 3197, of which found 3197; distinct balls in the patch 991
+R=10: atlas balls 1205; cells checked 9558; found in the atlas 9558; balls containing an adjacency that never accepts 3336, of which found 3336; distinct balls in the patch 1205
+R=11: atlas balls 1430; cells checked 9204; found in the atlas 9204; balls containing an adjacency that never accepts 3443, of which found 3443; distinct balls in the patch 1430

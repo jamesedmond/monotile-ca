@@ -10,7 +10,7 @@ Spectre_** (James Edmond, 2026) and its companion interactive essay:
   https://offlattice.org/monotile/census/
 - **Paper**: [arXiv:2609.22579](https://arxiv.org/abs/2609.22579) (nlin.CG), "Gliders on Aperiodic Monotilings: Cellular Automata on the Hat and Spectre"
 - **Certificates paper**: [arXiv:2611.17569](https://arxiv.org/abs/2611.17569) (nlin.CG), "Certificates of Immortality for Gliders on the Hat and Spectre Tilings" — the gliders proved immortal on every tiling of the hull, with exact heading and speed bounds; see [Certificates of immortality](#certificates-of-immortality) below
-- **Archived release**: v1.2.0, the release the certificates paper cites: [doi:10.5281/zenodo.24178672](https://doi.org/10.5281/zenodo.24178672) (all versions: [doi:10.5281/zenodo.22836247](https://doi.org/10.5281/zenodo.22836247)); v1.1.0, the first certificates release: [doi:10.5281/zenodo.23963284](https://doi.org/10.5281/zenodo.23963284); v1.0.0, the state of the first paper: [doi:10.5281/zenodo.22836248](https://doi.org/10.5281/zenodo.22836248)
+- **Archived release**: v1.3.0, the release version 2 of the certificates paper cites (all versions: [doi:10.5281/zenodo.22836247](https://doi.org/10.5281/zenodo.22836247)); v1.2.0, the release its first version cites: [doi:10.5281/zenodo.24178672](https://doi.org/10.5281/zenodo.24178672); v1.1.0, the first certificates release: [doi:10.5281/zenodo.23963284](https://doi.org/10.5281/zenodo.23963284); v1.0.0, the state of the first paper: [doi:10.5281/zenodo.22836248](https://doi.org/10.5281/zenodo.22836248)
 
 The hat and spectre monotiles (discovered 2023) tile the plane only
 aperiodically. This project ran the first systematic cellular-automaton
@@ -36,7 +36,9 @@ crates/certify       certificates of immortality: the legal-ball atlas by
                      transducer exploration, the situation closure, the
                      exact cocycle (heading and speed bounds), keyed flights,
                      the census; crates/certify/check/ holds the independent
-                     Python checker and the transducer cross-check
+                     Python checker, the transducer cross-check and the
+                     programs that check the neighbour transducer itself
+                     (Appendix D of the certificates paper)
 crates/ui-wasm       wasm-bindgen shim exposing the engine to the browser
 web/                 the interactive essay, the glider census pages and the
                      research playground
@@ -152,6 +154,26 @@ Trevorrow's HatLife Worms through `--example worms_hatlife`, which checks
 the transcription against a direct implementation of HatLife's rule.
 `crates/certify/check/transducer-crosscheck` is the stand-alone cross-check
 of the transducer against its reference algorithm (Appendix C of the paper).
+
+The certificates take the tiling from a neighbour transducer, which
+Tatham's library builds from a recogniser inferred from examples. From
+version 2, Appendix D of the certificates paper proves what the
+certificates need from it: that the pairs it accepts are exactly the pairs
+of tiles that share an edge, and that the tiles the substitution places do
+not overlap. Each proof ends in a finite computation, and the programs are
+in `crates/certify/check/`, with their recorded output:
+
+```sh
+cargo run --release --manifest-path crates/certify/check/export/Cargo.toml -- out/automata
+cargo run --release --manifest-path crates/certify/check/t2check/Cargo.toml
+python3 crates/certify/check/t1check/t1check.py out/automata hat
+python3 crates/certify/check/trcheck/trcheck.py out/automata hat
+python3 crates/certify/check/gcheck/gcheck.py out/automata hat
+cargo run --release -p certify -- fingerprint     # the transducer certify runs is the one checked
+```
+
+`crates/certify/check/README.md` describes each program, its controls and
+the longer runs behind the paper's tables.
 
 ## Search
 

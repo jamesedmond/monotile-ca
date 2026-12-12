@@ -288,6 +288,13 @@ pub fn recompute_key(ctx: &Ctx, root_ty: TileIndex, path: &[(usize, usize)], r: 
 /// radius `r`: every tile within edge distance `r` (over resolved
 /// gluings) has a known class and no pending edge.
 pub fn recompute(ctx: &Ctx, root_ty: TileIndex, path: &[(usize, usize)], r: u32, region_factor: f64) -> (Vec<u8>, bool) {
+    let (key, leaf, _) = recompute_full(ctx, root_ty, path, r, region_factor);
+    (key, leaf)
+}
+
+/// As [`recompute`], with a third value: the number of slots dropped by the region cutoff on tiles
+/// within `r` rings. On a leaf it must be zero, or the ball is not known to be complete.
+pub fn recompute_full(ctx: &Ctx, root_ty: TileIndex, path: &[(usize, usize)], r: u32, region_factor: f64) -> (Vec<u8>, bool, usize) {
     let region_radius = region_factor * (f64::from(r) + 1.0) * ctx.d_nb;
     let mut syms = vec![TileAddrSymbol::Initial { base_type: root_ty }];
     syms.extend(path.iter().map(|&(p, s)| TileAddrSymbol::Supertile {
@@ -459,6 +466,10 @@ pub fn recompute(ctx: &Ctx, root_ty: TileIndex, path: &[(usize, usize)], r: u32,
         dist[c] > r
             || (class_of(&tiles[c].0) != u16::MAX && !slots[c].iter().any(|s| matches!(s, RSlot::Pending(_))))
     });
+    let dropped: usize = (0..n)
+        .filter(|&c| dist[c] <= r)
+        .map(|c| slots[c].iter().filter(|s| matches!(s, RSlot::Outside)).count())
+        .sum();
     let mut key = Vec::with_capacity(4 + n * 64);
     key.extend((layer.0 as u16).to_be_bytes());
     key.extend((top.0 as u16).to_be_bytes());
@@ -491,7 +502,7 @@ pub fn recompute(ctx: &Ctx, root_ty: TileIndex, path: &[(usize, usize)], r: u32,
             key.extend(ch.to_be_bytes());
         }
     }
-    (key, leaf)
+    (key, leaf, dropped)
 }
 
 #[derive(Default, Debug)]
@@ -503,6 +514,13 @@ pub struct GraphReport {
     pub missing_children: Vec<usize>,
     pub leaf_errors: Vec<usize>,
     pub ball_mismatches: Vec<usize>,
+    /// Leaves on which a neighbour of a tile within R rings was dropped by the region cutoff.
+    pub leaf_dropped: Vec<usize>,
+    /// Incoming edges beyond the first, into non-leaf nodes and into leaves: how often the
+    /// exploration merged two address prefixes. A merge into a non-leaf is the only place where
+    /// the future of one prefix stands in for the future of another.
+    pub merged_into_nonleaves: usize,
+    pub merged_into_leaves: usize,
 }
 
 /// Verify an exploration graph: every node's key from its path, every
@@ -516,14 +534,32 @@ pub fn check_graph(ctx: &Ctx, graph: &crate::atlas::ExplorationGraph, check_edge
         (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap()).collect()
     };
     let mut rep = GraphReport { nodes: graph.nodes.len(), ..Default::default() };
+    let mut indegree = vec![0usize; graph.nodes.len()];
+    for node in &graph.nodes {
+        for &(_, _, cid) in &node.children {
+            indegree[cid] += 1;
+        }
+    }
+    for (id, node) in graph.nodes.iter().enumerate() {
+        if indegree[id] > 1 {
+            if node.leaf {
+                rep.merged_into_leaves += indegree[id] - 1;
+            } else {
+                rep.merged_into_nonleaves += indegree[id] - 1;
+            }
+        }
+    }
     for (id, node) in graph.nodes.iter().enumerate() {
         if log && id.is_multiple_of(500) {
             eprintln!("  graph check: node {id}/{}", graph.nodes.len());
         }
-        let (key, determined) = recompute(ctx, root_ty, &node.path, r, f);
+        let (key, determined, dropped) = recompute_full(ctx, root_ty, &node.path, r, f);
         if key != unhex(&node.key) {
             rep.node_mismatches.push(id);
             continue;
+        }
+        if determined && dropped > 0 {
+            rep.leaf_dropped.push(id);
         }
         // Leaf condition from the recomputed configuration.
         if node.leaf != determined {

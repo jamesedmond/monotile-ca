@@ -1,0 +1,24 @@
+$ python3 crates/certify/check/trcheck/trcheck.py out/automata hat --controls
+hat: transducer fingerprint 2ceed549f1a3cb3c (compare with `certify fingerprint`)
+hat: recogniser 114 states (7 accepting), 668 transitions; transducer 142 states (7 accepting), 1252 transitions
+  pass  (R) accepting recogniser states move only on identical pairs, to accepting states: 44 transitions, 0 violations
+  rebuilt from the recogniser: 142 states, 1252 transitions
+  pass  (M) rebuilt machine = transducer, state for state: 142 states, 1252 transitions, outputs and accepting states agree
+  pass  (A1) no set mixes accepting and non-accepting recogniser states: 0 mixed
+  pass  (A2) every accepting set is one possibility with nothing pending: 7 accepting sets, 0 violations
+  pass  pending strings within a set have one length: 0 uneven
+  states by pending length: {0: 33, 1: 80, 2: 29}
+  states by number of possibilities: {1: 33, 2: 45, 3: 35, 4: 27, 6: 2}
+  transducer transitions by output length: {0: 54, 1: 401, 2: 599, 3: 198}
+  pass  (L) lag is a function of the transducer state
+  pass  (L) lag on the transducer = pending length in the matched set
+  pass  (L) lag at most 2 (T3): states by lag {0: 33, 1: 80, 2: 29}
+  pass  (L) accepting transducer states have lag 0
+  pass  (K) accepting transducer states copy and stay accepting (T4): 44 transitions, 0 violations
+  controls (each must be detected by (M)):
+  pass      delete one recogniser transition (668): 668 detected; {'input symbols differ': 445, 'output differs': 124, 'destination differs': 99}
+  pass      redirect one recogniser transition (668): 668 detected
+  pass      redirect one transducer transition (1252): 1252 detected
+  pass      change one transducer output (1252): 1252 detected
+  pass      flip one accepting flag (142): 142 detected
+ALL CHECKS PASS

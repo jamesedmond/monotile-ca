@@ -1,0 +1,33 @@
+$ python3 crates/certify/check/gcheck/gcheck.py out/automata hat --controls --patch 5 --overlap 5
+hat: recogniser 114 states, 668 transitions; transducer 142 states
+  corner angles of the antihat in units of 30 degrees: [3, 4, 9, 4, 6, 4, 3, 8, 3, 8, 3, 4, 9, 4]
+  corner angles of the hat in units of 30 degrees: [3, 4, 9, 4, 3, 8, 3, 8, 3, 4, 6, 4, 9, 4]
+  (P) base polygons simple, anticlockwise, corners multiples of 30 degrees from 90 to 270 (exact): ok
+  (P) the substitution on the refined types is primitive: ok [first positive power 3]
+  (P) the nest (subtile 4 of F0) is a legal cycle of types: ok
+  what the theorem takes from the other programs, re-run on these files:
+    soundness: the label check of t1check passes: ok
+    (Tot) the recogniser reads every legal edge address and no other [67 nodes, 0 stuck, 0 illegal]: ok
+    (M) the transducer is the machine rebuilt from this recogniser (trcheck's construction): ok
+    (A2) every accepting set is one possibility with nothing pending: ok
+    (K) accepting transducer states copy their input and stay accepting: ok
+  (Sym) the accepted language is symmetric: ok [114 pairs of states walked]
+  (E) after any legal address under the nest, reading (subtile 4 of F0) for ever reaches acceptance: ok [29 states of the transducer tried, 0 never accepting, 0 other failures, longest run 4 symbols]
+  (V) every vertex closes at one full turn, on the same address: ok [chains of first symbols: 87 closed, 281 misclosed, 63 overshoot; 7096 product states; chains on which every pair comes to be accepted: 83 closed (43 with 2 tiles, 32 with 3 tiles, 8 with 4 tiles), 0 misclosed, 0 overshoot]
+  (X) cross-check: the corner chains of the placed 5-fold deflations are accepted closed chains: ok [496646 interior corners walked from positions alone, 83 distinct chains, 0 accepted chains not seen at this depth]
+  (Cn) the children of every type are joined at every level: ok [state sets by length distinct up to level 3, then as level 3; joined pairs of children by level: {1: 12, 2: 55, 3: 55}]
+  info: pairs of children sharing an edge in the library's tables: 12 (tiles in metatiles), 55 (metatiles in metatiles); the pairs joined at level 1 are the first set: True; at level 2 the second: True; at level 3: True
+  info: nests of period one, and whether (E) holds for them: (subtile 0 of F0) no, (subtile 4 of F0) yes, (subtile 5 of F0) no, (subtile 5 of F1) no, (subtile 6 of H0) yes, (subtile 7 of H0) no, (subtile 8 of H1) no, (subtile 2 of P) yes
+  (O) brute force, floating point: in the 5-fold deflations no sample point of a tile lies inside another tile: ok [37348 tiles, 201726 ordered pairs with overlapping bounding boxes]
+  (O) control, one tile of each patch moved: detected [47 overlapping pairs]
+  controls (each must make the named check fail):
+    (E) on the nest (subtile 5 of F0): fails as it must [20 of 29 pairs never accept]
+    (E) on the nest (subtile 5 of F1): fails as it must [7 of 9 pairs never accept]
+    (E) on the nest (subtile 0 of F0): fails as it must [20 of 29 pairs never accept]
+    (E) with the transition on (subtile 4 of F0) deleted from one non-accepting state, all 28: 28 detected, 0 missed
+    (V) with one corner angle changed by 30 degrees, all 56: 56 detected, 0 missed
+    redirect one transition to the next state, all 668, by the checks that fail (the transducer is not rebuilt): Sym 292, Sym+V 354, none 22
+      of the 22 that pass all three, the label check of t1check rejects 22
+    delete one transition, all 668, by the checks that fail (the transducer is not rebuilt): Sym 608, Sym+V 14, none 46
+      of the 46 that pass all three, the label check of t1check rejects 1 (a deleted transition leaves soundness intact; every deletion fails (Tot), t2check)
+  hat: ALL CHECKS PASS
